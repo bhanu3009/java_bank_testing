@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ocean">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OceanBank — Personal Banking</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="bg-layer" aria-hidden="true">
+        <div class="ocean-glow ocean-glow-1"></div>
+        <div class="ocean-glow ocean-glow-2"></div>
+        <svg class="ocean-waves" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path class="wave-back" d="M0,192L60,181.3C120,171,240,149,360,165.3C480,181,600,235,720,240C840,245,960,203,1080,181.3C1200,160,1320,160,1380,160L1440,160L1440,320L0,320Z"></path>
+            <path class="wave-front" d="M0,256L80,240C160,224,320,192,480,197.3C640,203,800,245,960,250.7C1120,256,1280,224,1360,208L1440,192L1440,320L0,320Z"></path>
+        </svg>
+        <div class="mono-grid"></div>
+    </div>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12c2.5-3 5.5-3 8 0s5.5 3 8 0 2.5-1.5 4 0"/>
+                        <path d="M2 17c2.5-3 5.5-3 8 0s5.5 3 8 0 2.5-1.5 4 0"/>
+                        <path d="M2 7c2.5-3 5.5-3 8 0s5.5 3 8 0 2.5-1.5 4 0"/>
+                    </svg>
+                </span>
+                <div class="brand-text">
+                    <span class="brand-name">OceanBank</span>
+                    <span class="brand-tag">Private Ledger</span>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="theme-switcher" role="group" aria-label="Theme selector">
+                    <button type="button" class="theme-btn active" data-theme-choice="ocean" id="btn-theme-ocean">Ocean</button>
+                    <button type="button" class="theme-btn" data-theme-choice="monochrome" id="btn-theme-mono">B&amp;W</button>
+                </div>
+
+                <div id="user-nav" class="user-nav hidden">
+                    <div class="user-pill">
+                        <span id="nav-customer-name" class="user-name"></span>
+                        <span id="nav-customer-username" class="user-handle"></span>
+                    </div>
+                    <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Auth View -->
+        <section id="auth-view" class="auth-layout">
+            <div class="auth-intro">
+                <p class="eyebrow">Instant Account Provisioning</p>
+                <h1>Banking built for clarity, depth, and control.</h1>
+                <p class="intro-copy">
+                    Open a personal rupee account in seconds with a unique account number,
+                    instant deposits and withdrawals, verified account-to-account transfers,
+                    and a complete audit trail with shared reference numbers.
+                </p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <span class="feature-dot"></span>
+                        <div>
+                            <strong>Strict Ownership Protection</strong>
+                            <p>Every balance, withdrawal, and transfer is verified server-side against your signed-in session.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-dot"></span>
+                        <div>
+                            <strong>Shared Transfer References</strong>
+                            <p>Both sender ("Sent") and receiver ("Received") record the exact same reference number.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-dot"></span>
+                        <div>
+                            <strong>Dual Visual Craft</strong>
+                            <p>Switch seamlessly between the Deep Ocean palette and crisp Black &amp; White monochrome.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card auth-card">
+                <div class="tab-bar" role="tablist">
+                    <button type="button" class="tab-btn active" id="tab-login" role="tab" aria-selected="true">Sign In</button>
+                    <button type="button" class="tab-btn" id="tab-register" role="tab" aria-selected="false">Create Account</button>
+                </div>
+
+                <div id="auth-alert" class="alert hidden" role="alert"></div>
+
+                <!-- Sign In Form -->
+                <form id="login-form" class="form-stack" autocomplete="on">
+                    <div class="field">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" name="username" placeholder="e.g. aarav.sharma" required minlength="3" maxlength="50" autocomplete="username">
+                    </div>
+                    <div class="field">
+                        <label for="login-password">Password</label>
+                        <div class="input-with-btn">
+                            <input type="password" id="login-password" name="password" placeholder="Enter your password" required minlength="6" maxlength="128" autocomplete="current-password">
+                            <button type="button" class="toggle-pw" data-target="login-password" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" id="login-submit">Sign In to Account</button>
+                </form>
+
+                <!-- Create Account Form -->
+                <form id="register-form" class="form-stack hidden" autocomplete="on">
+                    <div class="field">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" name="name" placeholder="e.g. Aarav Sharma" required minlength="2" maxlength="100" autocomplete="name">
+                    </div>
+                    <div class="field">
+                        <label for="reg-username">Username</label>
+                        <input type="text" id="reg-username" name="username" placeholder="Letters, numbers, ., _, -" required minlength="3" maxlength="50" pattern="[a-zA-Z0-9_.-]{3,50}" autocomplete="username">
+                    </div>
+                    <div class="field">
+                        <label for="reg-password">Password</label>
+                        <div class="input-with-btn">
+                            <input type="password" id="reg-password" name="password" placeholder="Minimum 6 characters" required minlength="6" maxlength="128" autocomplete="new-password">
+                            <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+                    <p class="form-note">A unique 12-digit account number is generated automatically with a ₹0.00 starting balance.</p>
+                    <button type="submit" class="btn btn-primary btn-full" id="register-submit">Create Account</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="dashboard hidden">
+            <!-- Hero Account Summary -->
+            <div class="card hero-card">
+                <div class="hero-left">
+                    <p class="eyebrow">Active Savings Account</p>
+                    <h2 id="dash-name" class="hero-name">—</h2>
+                    <div class="account-number-row">
+                        <span class="label-muted">Account No.</span>
+                        <code id="dash-account-number" class="acct-code">—</code>
+                        <button type="button" id="copy-account-btn" class="btn btn-ghost btn-xs" title="Copy account number">Copy</button>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <span class="label-muted">Available Balance</span>
+                    <div id="dash-balance" class="hero-balance">₹0.00</div>
+                    <button type="button" id="refresh-btn" class="btn btn-outline btn-xs">Refresh Balance</button>
+                </div>
+            </div>
+
+            <!-- Feedback Banner -->
+            <div id="dash-alert" class="alert hidden" role="status"></div>
+
+            <!-- Operations Grid -->
+            <div class="ops-grid">
+                <!-- Deposit -->
+                <div class="card op-card">
+                    <div class="op-header">
+                        <h3>Deposit Money</h3>
+                        <span class="op-badge badge-in">Credit</span>
+                    </div>
+                    <form id="deposit-form" class="form-stack">
+                        <div class="field">
+                            <label for="deposit-amount">Amount (₹)</label>
+                            <input type="number" id="deposit-amount" step="0.01" min="0.01" max="10000000" placeholder="0.00" required>
+                        </div>
+                        <div class="quick-chips" data-target="deposit-amount">
+                            <button type="button" class="chip" data-value="500">+₹500</button>
+                            <button type="button" class="chip" data-value="1000">+₹1,000</button>
+                            <button type="button" class="chip" data-value="5000">+₹5,000</button>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Deposit Funds</button>
+                    </form>
+                </div>
+
+                <!-- Withdraw -->
+                <div class="card op-card">
+                    <div class="op-header">
+                        <h3>Withdraw Money</h3>
+                        <span class="op-badge badge-out">Debit</span>
+                    </div>
+                    <form id="withdraw-form" class="form-stack">
+                        <div class="field">
+                            <label for="withdraw-amount">Amount (₹)</label>
+                            <input type="number" id="withdraw-amount" step="0.01" min="0.01" max="10000000" placeholder="0.00" required>
+                        </div>
+                        <div class="quick-chips" data-target="withdraw-amount">
+                            <button type="button" class="chip" data-value="200">₹200</button>
+                            <button type="button" class="chip" data-value="500">₹500</button>
+                            <button type="button" class="chip" data-value="1000">₹1,000</button>
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-full">Withdraw Funds</button>
+                    </form>
+                </div>
+
+                <!-- Transfer -->
+                <div class="card op-card op-card-wide">
+                    <div class="op-header">
+                        <h3>Transfer Money</h3>
+                        <span class="op-badge badge-transfer">Instant Transfer</span>
+                    </div>
+                    <form id="transfer-form" class="form-stack">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="transfer-receiver">Receiver Account Number</label>
+                                <input type="text" id="transfer-receiver" placeholder="Enter 12-digit account number" required maxlength="20">
+                            </div>
+                            <div class="field">
+                                <label for="transfer-amount">Amount (₹)</label>
+                                <input type="number" id="transfer-amount" step="0.01" min="0.01" max="10000000" placeholder="0.00" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Send Transfer</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="card history-card">
+                <div class="history-header">
+                    <div>
+                        <h3>Transaction History</h3>
+                        <p class="label-muted">Your complete ledger with dates, types, amounts, and reference numbers.</p>
+                    </div>
+                    <div class="history-controls">
+                        <input type="search" id="history-search" class="search-input" placeholder="Search reference or account...">
+                        <div class="filter-pills" id="history-filters">
+                            <button type="button" class="pill active" data-filter="ALL">All</button>
+                            <button type="button" class="pill" data-filter="Deposit">Deposit</button>
+                            <button type="button" class="pill" data-filter="Withdrawal">Withdrawal</button>
+                            <button type="button" class="pill" data-filter="Sent">Sent</button>
+                            <button type="button" class="pill" data-filter="Received">Received</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="tx-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Reference No.</th>
+                                <th>Details</th>
+                                <th class="align-right">Amount</th>
+                                <th class="align-right">Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tx-tbody">
+                            <tr>
+                                <td colspan="6" class="empty-state">No transactions recorded yet. Make a deposit to get started.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
